@@ -26,7 +26,7 @@ class DartMutableList<T> extends Object implements KtMutableList<T> {
   List<T> asList() => _list;
 
   @override
-  bool contains(T element) => _list.contains(element);
+  bool contains(Object? element) => _list.contains(element);
 
   @override
   bool containsAll(KtCollection<T> elements) {

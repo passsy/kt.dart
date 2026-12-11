@@ -12,7 +12,7 @@ class EmptySet<T> extends Object implements KtSet<T> {
   Set<T> asSet() => UnmodifiableSetView(<T>{});
 
   @override
-  bool contains(T element) => false;
+  bool contains(Object? element) => false;
 
   @override
   bool containsAll(KtCollection<T> elements) => elements.isEmpty();

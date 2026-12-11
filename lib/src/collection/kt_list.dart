@@ -460,8 +460,8 @@ class _CastKtList<Source, T> implements KtList<T> {
   }
 
   @override
-  bool contains(T element) {
-    return _list.contains(element as Source);
+  bool contains(Object? element) {
+    return _list.asList().contains(element);
   }
 
   @override

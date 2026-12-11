@@ -25,7 +25,7 @@ class DartMutableSet<T> extends Object implements KtMutableSet<T> {
   Set<T> asSet() => _set;
 
   @override
-  bool contains(T element) => _set.contains(element);
+  bool contains(Object? element) => _set.contains(element);
 
   @override
   bool containsAll(KtCollection<T> elements) {
