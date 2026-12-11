@@ -11,7 +11,7 @@ class EmptyList<T> extends Object implements KtList<T> {
   List<T> asList() => List.unmodifiable(const []);
 
   @override
-  bool contains(T element) => false;
+  bool contains(Object? element) => false;
 
   @override
   bool containsAll(KtCollection<T> elements) {
