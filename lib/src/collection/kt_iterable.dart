@@ -721,6 +721,20 @@ extension KtIterableExtensions<T> on KtIterable<T> {
     return destination;
   }
 
+  /// Returns [initial] followed by each intermediate result of [operation].
+  ///
+  /// Like [fold], applies [operation] from left to right. Do not mutate the
+  /// accumulator in place, as earlier results may refer to the same object.
+  KtList<R> scan<R>(R initial, R Function(R acc, T) operation) {
+    final result = mutableListOf<R>(initial);
+    var accumulator = initial;
+    for (final element in iter) {
+      accumulator = operation(accumulator, element);
+      result.add(accumulator);
+    }
+    return result;
+  }
+
   /// Accumulates value starting with [initial] value and applying [operation] from left to right to current accumulator value and each element.
   R fold<R>(R initial, R Function(R acc, T) operation) {
     var accumulator = initial;

@@ -951,6 +951,20 @@ void testIterable(KtIterable<T> Function<T>() emptyIterable,
     });
   });
 
+  group("scan", () {
+    test("empty input returns just the initial value", () {
+      final result = emptyIterable<int>().scan<int>(5, (acc, it) => acc + it);
+      expect(result, listOf(5));
+    });
+
+    if (ordered) {
+      test("includes each intermediate result in iteration order", () {
+        final result = iterableOf([1, 2, 3]).scan("x", (acc, it) => "$acc$it");
+        expect(result, listOf("x", "x1", "x12", "x123"));
+      });
+    }
+  });
+
   group("fold", () {
     if (ordered) {
       test("fold division", () {
